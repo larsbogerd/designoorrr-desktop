@@ -85,7 +85,7 @@ The user can watch in the studio while you work.
 
 1. `list_garment_templates` for the garment and starters. `get_schema` has every field and limit.
 2. `create_project` with a `name`. Keep the project id it returns.
-3. `import_asset` for each artwork file: `filename`, `kind` (`svg`, `raster` or `font`) and the unmodified bytes as `contentBase64`. Add the `.eps` as `originalFilename` and `originalContentBase64`. Keep the asset id it returns.
+3. `import_asset` for each artwork file: pass `kind` (`svg`, `raster` or `font`) and the local absolute `filePath` (preferred over `contentBase64`). Add an untouched `.eps`/`.ai` via `originalFilePath` (or `originalFilename` + `originalContentBase64`). Keep the asset id it returns.
 4. `search_fonts` for each typeface. Without an exact match, take the closest in width and weight, and tell the user.
 5. `add_layer` for each element, from back to front.
 6. `patch_garment` for panel colours, fabrics and drawstrings, for example `{ "drawstrings": { "lengthCm": 9 } }`.
@@ -93,7 +93,7 @@ The user can watch in the studio while you work.
 8. `render_flat_preview` for each decorated zone. **Compare it with the reference side by side:** proportions, spacing, letter width, overlaps, clearances. Correct with `update_layer` and render again until they match. For reflective layers, also render with `flash: true`.
 9. Show the user the previews, and list what you guessed.
 
-The user may edit at the same time. Read `get_project` again before large changes, and leave their other layers alone.
+The user may edit at the same time. Read `get_project` before editing, pass `expectedRev` from the latest response on mutation calls so Studio edits are never overwritten, and leave their other layers alone.
 
 ### Compare alternatives in Canvas Mode
 
