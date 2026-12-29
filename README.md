@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="./docs/icon.png" alt="Designoorrr icon" width="88" height="88">
 
@@ -14,7 +14,7 @@ Local hoodie design studio with 3D previews, print-ready exports, and AI support
 
 - Place text, SVG artwork, images, and badges on the front, back, sleeves, and hood with exact print sizing.
 - Compare variations side by side in Canvas Mode, swap with `Alt+[` / `Alt+]`, and export contact sheets as PNG.
-- Preview on a 3D hoodie with reflective Camera Flash, `.glb` export, and optional Blender Cycles renders.
+- Preview on a 3D hoodie with reflective Camera Flash, `.glb` export, and optional Blender Photo Render stills.
 - Connect an AI assistant over MCP, or import mockups from any AI chat, and export print packs with outlined EPS/PDF and a spec sheet.
 
 <p align="center">
@@ -28,7 +28,7 @@ Local hoodie design studio with 3D previews, print-ready exports, and AI support
 | Windows (x64) | `Designoorrr-Setup-*.exe` | Automatic via GitHub Releases |
 | Windows (x64) | `Designoorrr-*-portable.exe` | Notifies when a new version is out; replace the file yourself |
 
-No Node.js or extra runtime is needed. Designs are saved locally in `Documents\designoorrr\projects`. You can change this folder in **File â†’ Settings & Updatesâ€¦**.
+No Node.js or extra runtime is needed. Designs are saved locally in `Documents\designoorrr\projects`. You can change this folder in **File → Settings & Updates…**.
 
 <details>
 <summary>Windows SmartScreen and portable notes</summary>
@@ -43,12 +43,12 @@ No Node.js or extra runtime is needed. Designs are saved locally in `Documents\d
 
 The 2D editor, Canvas Mode, live 3D preview, Google Fonts, PNG export, and `.glb` export work right away.
 
-Two optional tools can be added inside **Setup & Tools** (opens on first launch, or from **File â†’ Setup & Toolsâ€¦**):
+Two optional tools can be added inside **Setup & Tools** (opens on first launch, or from **File → Setup & Tools…**):
 
 | Tool | Adds | Download |
 |---|---|---|
 | [Inkscape](https://inkscape.org) 1.4 | Print packs (outlined EPS, PDF, visual spec sheet) | 93 MB |
-| [Blender](https://www.blender.org) 5.x | Cycles studio renders (GPU OptiX/CUDA or CPU) | 387 MB |
+| [Blender](https://www.blender.org) 5.x | Photo Render studio stills (GPU OptiX/CUDA or CPU) | 387 MB |
 
 Selecting **Download & install** downloads the official portable archive, checks its SHA-256 hash, and unpacks it inside Designoorrr's data folder. Existing system installs are detected automatically, or you can pick an `.exe` path manually.
 
@@ -56,19 +56,19 @@ Selecting **Download & install** downloads the official portable archive, checks
 
 Designoorrr works with any AI app that supports MCP:
 
-1. Open **File â†’ Setup & Toolsâ€¦** and expand **Connect an AI Assistant**.
+1. Open **File → Setup & Tools…** and expand **Connect an AI Assistant**.
 2. Select **Copy setup prompt** and paste it into your AI app.
 3. Your agent connects and loads the built-in design guide (`get_design_guide`).
 
-Without MCP, open **File â†’ Import from AIâ€¦** to convert a screenshot, photo, SVG, or HTML mockup:
+Without MCP, open **File → Import from AI…** to convert a screenshot, photo, SVG, or HTML mockup:
 
 - **CLI agents (`skills.sh`):**
 
   ```sh
-  npx skills use "https://github.com/larsbogerd/designoorrr-desktop" --skill "designoorrr-import"
+  npx skills add https://github.com/larsbogerd/designoorrr-desktop --skill designoorrr-import
   ```
 
-- **Web chats (Claude.ai, ChatGPT):** copy the prompt to generate a `.designoor.zip` file, then open it with **File â†’ Import .designoor.zipâ€¦**.
+- **Web chats (Claude.ai, ChatGPT):** copy the prompt to generate a `.designoor.zip` file, then open it with **File → Import .designoor.zip…**.
 
 <details>
 <summary>Keyboard shortcuts</summary>
@@ -86,7 +86,7 @@ Without MCP, open **File â†’ Import from AIâ€¦** to convert a screensho
 | `Scroll` (`Shift` for horizontal) | Zoom / pan sideways |
 | `Space` + drag or middle mouse | Pan |
 | `Shift` while dragging | Move straight |
-| `Shift` while rotating | Snap to 15Â° steps |
+| `Shift` while rotating | Snap to 15° steps |
 | `Ctrl` while dragging or rotating | Bypass snapping |
 | `Alt` while resizing | Resize from center |
 
@@ -94,6 +94,6 @@ Without MCP, open **File â†’ Import from AIâ€¦** to convert a screensho
 
 ## License
 
-Copyright Â© 2026 Lars Bogerd. All rights reserved. See [LICENSE](./LICENSE).
+Copyright © 2026 Lars Bogerd. All rights reserved. See [LICENSE](./LICENSE).
 
 Designoorrr is free to download and use for personal and commercial garment design. You own the designs, artwork, renders, and print files you make. Optional Inkscape and Blender downloads are third-party programs under their own GNU General Public Licenses (GPL).
