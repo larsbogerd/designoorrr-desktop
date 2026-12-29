@@ -68,7 +68,7 @@ Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), 
   - `{ "mode": "circle", "radiusCm": 3, "topText": "…", "bottomText": "…" }`: letters stand outside the radius.
 - `svg`: `assetId`, `widthCm`, `heightCm` in the proportions of the file's `viewBox`. Dark artwork on a dark blank needs `"backingBorder": { "widthCm": 0.3, "color": "#E8E6DF" }`.
 - `raster`: `assetId`, `widthCm`, `heightCm`, `naturalWidthPx`, `naturalHeightPx`.
-- `shape`: `shapeKind` (`circle`, `double-ring`, `shield`, `hex`, `stripe`, `rect`), `widthCm`, `heightCm`, `fill` (or `"none"`), and optionally `stroke`, `strokeWidthCm`, `innerGapCm`, `cornerRadiusCm`.
+- `shape`: `shapeKind` (any of the 21 kinds in the AI guide or `design.schema.json`, such as `circle`, `rect`, `star`, `shield-modern`, `banner`), `widthCm`, `heightCm`, `fill` (or `"none"`), and optionally `stroke`, `strokeWidthCm`, `innerGapCm`, `cornerRadiusCm`.
 
 **`finish`** is the print technique: `matte` (default), `plastisol`, `metallic`, `reflective`, `puff` or `embroidery`. Small lettering has a minimum capital height: 0.35 cm for matte and plastisol, 0.6 for metallic and embroidery, 0.8 for reflective, 1.27 for puff. Reflective film is steel grey until a flash hits it.
 
