@@ -4,7 +4,7 @@
 
 <h1>Designoorrr</h1>
 
-Design hoodies locally in real centimetres, preview them in 3D, and export print-ready files.
+Local hoodie design studio with 3D previews, print-ready exports, and AI support.
 
 **[Download for Windows](https://github.com/larsbogerd/designoorrr-desktop/releases/latest)**
 
@@ -12,7 +12,7 @@ Design hoodies locally in real centimetres, preview them in 3D, and export print
 
 </div>
 
-- Place text, SVG artwork, images, and badges in real centimetres on the front, back, sleeves, and hood.
+- Place text, SVG artwork, images, and badges on the front, back, sleeves, and hood with exact print sizing.
 - Compare variations side by side in Canvas Mode, swap with `Alt+[` / `Alt+]`, and export contact sheets as PNG.
 - Preview on a 3D hoodie with reflective Camera Flash, `.glb` export, and optional Blender Cycles renders.
 - Connect an AI assistant over MCP, or import mockups from any AI chat, and export print packs with outlined EPS/PDF and a spec sheet.
