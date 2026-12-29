@@ -11,7 +11,7 @@ designoorrr is a garment design studio. A single design uses `design.json` plus 
 
 1. **Lettering stays text.** Never flatten words into a PNG, and never trace them into an SVG if a text layer can do it.
 2. **Original artwork stays untouched.** Do not redraw, simplify or recolour a logo you were given. Attach the original `.eps` when there is one. Never convert its CMYK colours.
-3. **Keep clear of the garment.** Back artwork starts at y 15.5 or lower, front artwork ends at y 31 or higher up, sleeve artwork ends above y 43. Drawstrings hang over the front at x ±4.2.
+3. **Keep clear of the garment.** Back artwork starts at y 15.5 or lower, front artwork ends at y 31 or higher up, sleeve artwork ends above y 53. Drawstrings hang over the front at x ±4.2.
 4. **Check reflective layers twice:** in normal light and in the flash preview.
 5. **Say what you guessed.** Name every font, colour or size that you estimated.
 
@@ -83,14 +83,14 @@ Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), 
 
 The user can watch in the studio while you work.
 
-1. `list_garment_templates` for the garment and starters. `get_schema` has every field and limit.
+1. `list_garment_templates` for garments and starter summaries. Pass `includeStarterDesigns: true` for full designs. `get_schema` has every field and limit.
 2. `create_project` with a `name`. Keep the project id it returns.
 3. `import_asset` for each artwork file: pass `kind` (`svg`, `raster` or `font`) and the local absolute `filePath` (preferred over `contentBase64`). Add an untouched `.eps`/`.ai` via `originalFilePath` (or `originalFilename` + `originalContentBase64`). Keep the asset id it returns.
 4. `search_fonts` for each typeface. Without an exact match, take the closest in width and weight, and tell the user.
 5. `add_layer` for each element, from back to front.
 6. `patch_garment` for panel colours, fabrics and drawstrings, for example `{ "drawstrings": { "lengthCm": 9 } }`.
 7. `run_preflight`. Fix every `error`, and fix or explain every `warn`.
-8. `render_flat_preview` for each decorated zone. **Compare it with the reference side by side:** proportions, spacing, letter width, overlaps, clearances. Correct with `update_layer` and render again until they match. For reflective layers, also render with `flash: true`.
+8. `render_flat_preview` for each decorated zone. `renderIssues` covers only rendering and asset problems. **Compare it with the reference side by side:** proportions, spacing, letter width, overlaps, clearances. Correct with `update_layer` and render again until they match. For reflective layers, also render with `flash: true`.
 9. Show the user the previews, and list what you guessed.
 
 The user may edit at the same time. Read `get_project` before editing, pass `expectedRev` from the latest response on mutation calls so Studio edits are never overwritten, and leave their other layers alone.
@@ -99,6 +99,7 @@ The user may edit at the same time. Read `get_project` before editing, pass `exp
 
 - Call `list_variations` with `projectId`. Read each label, status and review `notes` before editing. A star means `contender`.
 - For 3–5 choices side by side, use `fork_variation` with the same `fromVariationId` and a descriptive `label` for each sibling. Pass the new `variationId` to layer tools. Keep the original and the user's notes intact.
+- Give each variation you make or change a concise `notes` text that sums up what changed, in `fork_variation` or `update_variation_meta`. Add to the user's notes instead of replacing them.
 - For “shrink back text 15% on all variations”, call `batch_update_variations` with `projectId`, `target: "all"` and `operations: [{ op: "update_layers", filter: { zone: "back", type: "text" }, scaleFontBy: 0.85 }]`. For a subset, pass its IDs as `target`.
 - Recheck preflight, then call `render_comparison_sheet` with `projectId`, the chosen `variationIds` and `includeDetails: true`. Share the PNG. Include review notes only if requested.
 
