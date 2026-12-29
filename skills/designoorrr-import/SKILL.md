@@ -55,7 +55,7 @@ Both paths use the template `pullover-hoodie-v1`.
 |---|---|---|
 | `front` | 40 × 46 | Pocket: end at y 31. Drawstrings: x ±4.2, from y 2 down to their length. |
 | `back` | 40 × 52 | The resting hood covers y 0 to 14: start at y 15.5. |
-| `left_sleeve`, `right_sleeve` (the wearer's) | 16 × 48 | Cuff from y 43. Fabric seam at y 22. |
+| `left_sleeve`, `right_sleeve` (the wearer's) | 16 × 58 | Upper shoulder from y 0 (patch around y 8). Fabric seam at y 32. Cuff from y 53. |
 | `hood` | 26 × 30 | Stay near y 8 to be seen with the hood down. |
 
 Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), centre chest `front` 0, 14.5 (24 to 30 wide), back print 28 to 34 wide. For size S, stay within 36 cm on front and back.
