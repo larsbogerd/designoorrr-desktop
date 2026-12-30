@@ -99,6 +99,7 @@ The user may edit at the same time. Read `get_project` before editing, pass `exp
 
 - Call `list_variations` with `projectId`. Read each label, status and review `notes` before editing. A star means `contender`.
 - For 3–5 choices side by side, use `fork_variation` with the same `fromVariationId` and a descriptive `label` for each sibling. Pass the new `variationId` to layer tools. Keep the original and the user's notes intact.
+- For empty zones on the same board, pass `blank: true` or `blank: "same-garment"` to `fork_variation` to keep the source garment and color rules. Use `blank: "default"` to reset the garment too. Both keep uploads available.
 - Give each variation you make or change a concise `notes` text that sums up what changed, in `fork_variation` or `update_variation_meta`. Add to the user's notes instead of replacing them.
 - For “shrink back text 15% on all variations”, call `batch_update_variations` with `projectId`, `target: "all"` and `operations: [{ op: "update_layers", filter: { zone: "back", type: "text" }, scaleFontBy: 0.85 }]`. For a subset, pass its IDs as `target`.
 - Recheck preflight, then call `render_comparison_sheet` with `projectId`, the chosen `variationIds` and `includeDetails: true`. Share the PNG. Include review notes only if requested.
