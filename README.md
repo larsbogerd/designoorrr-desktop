@@ -4,51 +4,53 @@
 
 <h1>Designoorrr</h1>
 
-Local hoodie design studio with 3D previews, print-ready exports, and AI support.
+Local garment design studio with 3D previews, print-ready exports, and AI support.
 
 **[Download for Windows & macOS](https://github.com/larsbogerd/designoorrr-desktop/releases/latest)**
 
-<img src="./docs/screenshot.png" alt="Designoorrr Canvas Mode comparing four hoodie variations side by side">
+<img src="./docs/hero.png" alt="Designoorrr — Design in 2D. Preview in 3D. Export for print.">
 
 </div>
 
-- Place text, SVG artwork, images, and 21 vector badge shapes on the front, back, sleeves, and hood with exact print sizing.
-- Group layers, build reusable emblems, compare variations side by side in Canvas Mode, swap with `Alt+[` / `Alt+]` (`Option+[` / `Option+]`), and export contact sheets as PNG.
-- Preview on a 3D hoodie with reflective Camera Flash, `.glb` export, and optional Blender Photo Render stills.
+- Design across **Pullover Hoodies** (with toggleable kangaroo pocket), **Crewneck Sweatshirts**, and **Heavyweight Tees**, switching garments on the fly while keeping your artwork intact.
+- Place text (with double-click inline canvas editing), SVG artwork, raster images, and 21 vector badge shapes across front, back, sleeves, and hood in real physical centimeters.
+- Group layers, build asset-capable reusable emblems in the **Emblem Library** (shareable as `.designoor-emblem.zip`), compare designs side by side in **Canvas Mode**, star favorites, use native-style right-click menus, and export PNG contact sheets.
+- Preview live in 3D across **S–2XL** proportions with reflective Camera Flash, **Hood down / Hood up** poses, `.glb` export, and cancellable Blender Photo Render stills with live ETA.
 - Connect an AI assistant over MCP, or import mockups from any AI chat, and export print packs with outlined EPS/PDF and a visual spec sheet.
 
 <p align="center">
-  <img src="./docs/studio-3d.png" alt="Designoorrr 3D Studio previewing a pullover hoodie">
+  <img src="./docs/screenshot.png" alt="Designoorrr Canvas Mode comparing Pullover Hoodie, Crewneck Sweatshirt, and Heavyweight Tee designs side by side">
 </p>
 
 ## Install
 
 | System | File | Updates |
 |---|---|---|
-| Windows (x64) | `Designoorrr-Setup-*.exe` | Automatic via GitHub Releases |
-| Windows (x64) | `Designoorrr-*-portable.exe` | Notifies when a new version is out; replace the file yourself |
-| macOS (Apple Silicon) | `Designoorrr-*-arm64.dmg` | Notifies when a new version is out (drag to Applications) |
-| macOS (Apple Silicon) | `Designoorrr-*-arm64.zip` | Direct `.app` archive |
+| macOS (Apple Silicon) | `Designoorrr-*-arm64.dmg` | Automatic in-app |
+| macOS (Apple Silicon) | `Designoorrr-*-arm64.zip` | Direct `.app` archive (automatic in-app once placed in Applications) |
+| Windows (x64) | `Designoorrr-Setup-*.exe` | Automatic in-app |
+| Windows (x64) | `Designoorrr-*-portable.exe` | Notifies in-app when a new version is out; replace the file yourself |
 
-No Node.js or extra runtime is needed. Designs are saved locally in `Documents/designoorrr/projects`. You can change this folder in **File → Settings & Updates…**.
+No Node.js or extra runtime is needed. Projects are saved locally in `Documents/designoorrr/projects`. You can change this folder in **File → Settings & Updates…**.
 
 <details>
-<summary>Windows SmartScreen & macOS Gatekeeper notes</summary>
+<summary>Windows SmartScreen & macOS install notes</summary>
+
+**macOS (Apple Silicon)**
+1. Open the `.dmg` and drag **Designoorrr** into **Applications** on first install.
+2. From `v0.2.0` onward, Designoorrr opens cleanly with no Gatekeeper warning and installs future updates automatically in-app.
+3. If you are upgrading from `v0.1.x`, install `v0.2.0` from the `.dmg` once. All subsequent updates happen automatically inside the app.
 
 **Windows**
 1. Download the installer or portable `.exe` from the [latest release](https://github.com/larsbogerd/designoorrr-desktop/releases/latest).
-2. Because the app is not code-signed yet, Windows SmartScreen may show a warning. If you downloaded it from this release page, select **More info** and then **Run anyway**.
+2. Because the Windows build is not code-signed yet, Windows SmartScreen may show a warning. If you downloaded it from this release page, select **More info** and then **Run anyway**.
 3. The installer installs for your Windows account only and does not ask for administrator permission. The portable `.exe` uses the same projects and settings folder.
-
-**macOS (Apple Silicon)**
-1. Open the `.dmg` and drag **Designoorrr** into **Applications**.
-2. Because the app is ad-hoc signed and not notarized yet, macOS may block the first launch. Right-click **Designoorrr** in Applications and choose **Open** (or allow it in **System Settings → Privacy & Security**).
 
 </details>
 
 ## Optional tools
 
-The 2D editor, Canvas Mode, live 3D preview, Google Fonts, PNG export, and `.glb` export work right away.
+The 2D editor, Canvas Mode, live 3D preview, Google Fonts, Emblem Library, PNG export, and `.glb` export work right away.
 
 Two optional tools can be added inside **Setup & Tools** (opens on first launch, or from **File → Setup & Tools…**):
 
@@ -84,9 +86,11 @@ On macOS, use `Cmd` for `Ctrl` and `Option` for `Alt`.
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl+N` | New design |
+| `Ctrl+N` | New project |
 | `Ctrl+S` | Save now |
-| `Alt+[` / `Alt+]` | Previous or next variation (skips archived) |
+| `Alt+[` / `Alt+]` | Previous or next design (skips archived) |
+| `Double-click text` | Edit text inline on the 2D canvas |
+| `Right-click` | Context menu (layers, canvas, designs, emblems) |
 | `Ctrl+Z` / `Ctrl+Shift+Z` or `Ctrl+Y` | Undo / redo |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy, cut, paste layers (across zones) |
 | `Ctrl+D` | Duplicate layer |

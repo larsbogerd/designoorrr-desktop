@@ -1,6 +1,6 @@
 ---
 name: designoorrr-import
-description: Converts reference photos, screenshots, mockups, HTML artifacts, SVGs, Figma exports or a written idea into an editable designoorrr garment project, either live through the designoorrr MCP server or as a .designoor.zip file. Use when someone wants to recreate, import or convert a hoodie or clothing design for designoorrr.
+description: Converts reference photos, screenshots, mockups, HTML artifacts, SVGs, Figma exports or a written idea into an editable designoorrr garment project, either live through the designoorrr MCP server or as a .designoor.zip file. Use when someone wants to recreate, import or convert a hoodie, crewneck, T-shirt or other clothing design for designoorrr.
 ---
 
 # Import a design into designoorrr
@@ -11,7 +11,7 @@ designoorrr is a garment design studio. A single design uses `design.json` plus 
 
 1. **Lettering stays text.** Never flatten words into a PNG, and never trace them into an SVG if a text layer can do it.
 2. **Original artwork stays untouched.** Do not redraw, simplify or recolour a logo you were given. Attach the original `.eps` when there is one. Never convert its CMYK colours.
-3. **Keep clear of the garment.** Back artwork starts at y 15.5 or lower, front artwork ends at y 31 or higher up, sleeve artwork ends above y 53. Drawstrings hang over the front at x ±4.2.
+3. **Keep clear of the garment.** On a hoodie, back artwork starts at y 15.5 or lower, front artwork ends at y 31 or higher up, and drawstrings hang over the front at x ±4.2. Long sleeve artwork ends above y 53. Only a hoodie has a `hood` zone: never put layers in it on a crewneck or tee.
 4. **Check reflective layers twice:** in normal light and in the flash preview.
 5. **Say what you guessed.** Name every font, colour or size that you estimated.
 6. **Stay in scope.** When creating something new, do not list or inspect existing projects in the workspace for inspiration unless the user specifically asks you to reference or edit them.
@@ -34,7 +34,7 @@ For **HTML artifacts**, read the source instead of a screenshot. It holds the ex
 
 Then write down for each element: zone, text, font, colours, size, position, and front-to-back order.
 
-**Turning pixels into cm:** a size L body is 60 cm wide from side seam to side seam (S 52, M 56, XL 64, 2XL 69).
+**Turning pixels into cm:** a size L body is 60 cm wide from side seam to side seam (S 52, M 56, XL 64, 2XL 69) on every garment.
 
 - `cmPerPx = 60 / body width in px`
 - `xCm = (artwork centre x − garment centre x) × cmPerPx`
@@ -44,7 +44,13 @@ Folds and perspective distort photos. Prefer sizes the user gives you, and round
 
 ## Coordinates and values
 
-Both paths use the template `pullover-hoodie-v1`.
+Pick the garment that the reference shows with `garment.templateId`:
+
+| `templateId` | Garment | `panels` |
+|---|---|---|
+| `pullover-hoodie-v1` | Pullover hoodie | `body`, `upperSleeves`, `lowerSleeves`, `hood`, `pocket`, `ribs` |
+| `crewneck-sweatshirt-v1` | Crewneck sweatshirt | `body`, `upperSleeves`, `lowerSleeves`, `ribs` |
+| `heavyweight-tee-v1` | Boxy T-shirt | `body`, `sleeves`, `ribs` (the collar) |
 
 - Each zone starts at its **top centre**. `xCm` goes right as you look at that side, `yCm` goes down.
 - `xCm`, `yCm` is the **centre** of the artwork. A 20 cm high print that starts at y 15.5 has `yCm` 25.5.
@@ -52,14 +58,17 @@ Both paths use the template `pullover-hoodie-v1`.
 - `rotationDeg` turns clockwise.
 - Colours are 6-digit hex, such as `#17181A`. Names, `#FFF` and `rgb()` are rejected.
 
-| Zone | Width × height in cm | Keep clear |
-|---|---|---|
-| `front` | 40 × 46 | Pocket: end at y 31. Drawstrings: x ±4.2, from y 2 down to their length. |
-| `back` | 40 × 52 | The resting hood covers y 0 to 14: start at y 15.5. |
-| `left_sleeve`, `right_sleeve` (the wearer's) | 16 × 58 | Upper shoulder from y 0 (patch around y 8). Fabric seam at y 32. Cuff from y 53. |
-| `hood` | 26 × 30 | Stay near y 8 to be seen with the hood down. |
+| Garment | Zone | Width × height in cm | Keep clear |
+|---|---|---|---|
+| Hoodie | `front` | 40 × 46 | Pocket: end at y 31. Drawstrings: x ±4.2, from y 2 down to their length. |
+| Hoodie without pocket | `front` | 40 × 52 | Drawstrings only. |
+| Hoodie | `back` | 40 × 52 | The resting hood covers y 0 to 14: start at y 15.5. |
+| Hoodie | `hood` | 26 × 30 | Stay near y 8 to be seen with the hood down. |
+| Crewneck, tee | `front`, `back` | 40 × 52 | Nothing in the way. There is no `hood` zone. |
+| Hoodie, crewneck | `left_sleeve`, `right_sleeve` (the wearer's) | 16 × 58 | Upper shoulder from y 0 (patch around y 8). Fabric seam at y 32. Cuff from y 53. |
+| Tee | `left_sleeve`, `right_sleeve` | 14 × 16 | Hem stitching below the zone, at y 21.5. |
 
-Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), centre chest `front` 0, 14.5 (24 to 30 wide), back print 28 to 34 wide. For size S, stay within 36 cm on front and back.
+Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), centre chest `front` 0, 14.5 (24 to 30 wide), back print 28 to 34 wide. On a crewneck or tee, chest artwork sits 1 to 2.5 cm higher and a back print starts around y 7. For size S, stay within 36 cm on front and back.
 
 **Layers.** Every layer needs `id`, `name`, `type`, `xCm` and `yCm`. Later layers print on top.
 
@@ -73,7 +82,7 @@ Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), 
 
 **`finish`** is the print technique: `matte` (default), `plastisol`, `metallic`, `reflective`, `puff` or `embroidery`. Small lettering has a minimum capital height: 0.35 cm for matte and plastisol, 0.6 for metallic and embroidery, 0.8 for reflective, 1.27 for puff. Reflective film is steel grey until a flash hits it.
 
-**Garment.** `panels` has `body`, `upperSleeves`, `lowerSleeves`, `hood`, `pocket` and `ribs`. Panels you leave out look like `body`. Each has a `color` and a `fabric`: `solid`, `heathered` or `space-dye`, the last two with a `secondaryColor`. `drawstrings` has `visible`, `lengthCm`, `color` and `tipColor`.
+**Garment.** `panels` takes the panels of the garment from the table above. Panels you leave out look like `body`. Each has a `color` and a `fabric`: `solid`, `heathered` or `space-dye`, the last two with a `secondaryColor`. For a hoodie, `drawstrings` has `visible`, `lengthCm`, `color` and `tipColor`, and `"pocket": { "visible": false }` leaves out the kangaroo pocket.
 
 ## Step 2: Choose a path
 
@@ -84,12 +93,12 @@ Good starting points: heart side of the chest `front` 9.5, 11.5 (7 to 10 wide), 
 
 The user can watch in the studio while you work.
 
-1. `list_garment_templates` for garments and starter summaries. Pass `includeStarterDesigns: true` for full designs. `get_schema` has every field and limit.
-2. `create_project` with a `name`. Keep the project id it returns.
+1. `list_garment_templates` for garments, with their zones, landmarks and presets in cm, and starter summaries. Pass `includeStarterDesigns: true` for full designs. `get_schema` has every field and limit.
+2. `create_project` with a `name` and the `templateId` of the garment. Without one you get a hoodie. Keep the project id it returns.
 3. `import_asset` for each artwork file: pass `kind` (`svg`, `raster` or `font`) and the local absolute `filePath` (preferred over `contentBase64`). Add an untouched `.eps`/`.ai` via `originalFilePath` (or `originalFilename` + `originalContentBase64`). Keep the asset id it returns.
 4. `search_fonts` for each typeface. Without an exact match, take the closest in width and weight, and tell the user.
 5. `add_layer` for each element, from back to front.
-6. `patch_garment` for panel colours, fabrics and drawstrings, for example `{ "drawstrings": { "lengthCm": 9 } }`.
+6. `patch_garment` for panel colours, fabrics, drawstrings and the pocket, for example `{ "drawstrings": { "lengthCm": 9 } }` or `{ "pocket": { "visible": false } }`.
 7. `run_preflight`. Fix every `error`, and fix or explain every `warn`.
 8. `render_flat_preview` for each decorated zone. `renderIssues` covers only rendering and asset problems. **Compare it with the reference side by side:** proportions, spacing, letter width, overlaps, clearances. Correct with `update_layer` and render again until they match. For reflective layers, also render with `flash: true`.
 9. Show the user the previews, and list what you guessed.
@@ -207,6 +216,6 @@ You cannot render a preview here, so check the numbers: half the height above an
 
 - Every word is a text layer with the right spelling.
 - Artwork keeps its proportions, and the originals are included.
-- Nothing touches the hood shadow, pocket or cuffs.
+- Nothing touches the hood shadow, pocket or cuffs, and every zone you used exists on the garment.
 - Colours match the source, and dark artwork stands out on dark fabric.
 - The user knows which fonts, colours and sizes were estimated.
