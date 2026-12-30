@@ -14,6 +14,7 @@ designoorrr is a garment design studio. A single design uses `design.json` plus 
 3. **Keep clear of the garment.** Back artwork starts at y 15.5 or lower, front artwork ends at y 31 or higher up, sleeve artwork ends above y 53. Drawstrings hang over the front at x ±4.2.
 4. **Check reflective layers twice:** in normal light and in the flash preview.
 5. **Say what you guessed.** Name every font, colour or size that you estimated.
+6. **Stay in scope.** When creating something new, do not list or inspect existing projects in the workspace for inspiration unless the user specifically asks you to reference or edit them.
 
 ## Step 1: Audit the source
 
