@@ -8,18 +8,18 @@ Local garment design studio with 3D previews, print-ready exports, and AI suppor
 
 **[Download for Windows & macOS](https://github.com/larsbogerd/designoorrr-desktop/releases/latest)**
 
-<img src="./docs/hero.png" alt="Designoorrr — Design in 2D. Preview in 3D. Export for print.">
+<img src="./docs/hero.png" alt="Designoorrr: Design in 2D. Preview in 3D. Export for print.">
 
 </div>
 
-- Design across **Pullover Hoodies** (with toggleable kangaroo pocket), **Crewneck Sweatshirts**, and **Heavyweight Tees**, switching garments on the fly while keeping your artwork intact.
-- Place text (with double-click inline canvas editing), SVG artwork, raster images, and 21 vector badge shapes across front, back, sleeves, and hood in real physical centimeters.
-- Group layers, build asset-capable reusable emblems in the **Emblem Library** (shareable as `.designoor-emblem.zip`), compare designs side by side in **Canvas Mode**, star favorites, use native-style right-click menus, and export PNG contact sheets.
-- Preview live in 3D across **S–2XL** proportions with reflective Camera Flash, **Hood down / Hood up** poses, `.glb` export, and cancellable Blender Photo Render stills with live ETA.
-- Connect an AI assistant over MCP, or import mockups from any AI chat, and export print packs with outlined EPS/PDF and a visual spec sheet.
+- Design across **Pullover Hoodies** (with toggleable kangaroo pocket and drawstrings), **Crewneck Sweatshirts**, and **Heavyweight Tees**. Start from a blank or one of 9 curated starter packs, switch garments on the fly, or right-click any design to **Copy to** another garment.
+- Edit on detailed 2D technical flats in real physical centimeters with straight, arched, and circular text (double-click to edit inline), SVG artwork, raster images, 21 vector badge shapes, cutouts, split fills, radial repeats, and **Print X-Ray** seam and resolution checks.
+- Multi-select and group layers, save asset-capable emblems in the **Emblem Library** (shareable as `.designoor-emblem.zip`), compare designs side by side in **Canvas** with fixed design codes and star/archive filters, use native-style right-click menus, and export PNG comparison sheets.
+- Preview live on cloth-simulated 3D garments across **S–2XL** sizes with Solid, Heathered, and Space-Dye fabrics, **Dark / Bright** lighting, reflective **Camera Flash**, **Hood down / Hood up** poses, and `.glb` export. Render cancellable **Blender Photo Render** stills with live ETA, auto-paired Ambient and Flash comparison sliders for reflective prints, per-design gallery cleanup, and optional saved-still metadata captions.
+- Connect an AI assistant over MCP or import mockups from any AI chat, and save print packs (outlined EPS/PDF and visual spec sheet), renders, and snapshots straight into `Downloads/<Project Name>/`.
 
 <p align="center">
-  <img src="./docs/screenshot.png" alt="Designoorrr Canvas Mode comparing Pullover Hoodie, Crewneck Sweatshirt, and Heavyweight Tee designs side by side">
+  <img src="./docs/screenshot.png" alt="Designoorrr Canvas comparing Pullover Hoodie, Crewneck Sweatshirt, and Heavyweight Tee designs side by side">
 </p>
 
 ## Install
@@ -31,7 +31,7 @@ Local garment design studio with 3D previews, print-ready exports, and AI suppor
 | Windows (x64) | `Designoorrr-Setup-*.exe` | Automatic in-app |
 | Windows (x64) | `Designoorrr-*-portable.exe` | Notifies in-app when a new version is out; replace the file yourself |
 
-No Node.js or extra runtime is needed. Projects are saved locally in `Documents/designoorrr/projects`. You can change this folder in **File → Settings & Updates…**.
+No Node.js or extra runtime is needed. Projects are saved locally in `Documents/designoorrr/projects` (changeable in **File → Settings & Updates…**), and desktop exports save directly into `Downloads/<Project Name>/`.
 
 <details>
 <summary>Windows SmartScreen & macOS install notes</summary>
@@ -39,7 +39,7 @@ No Node.js or extra runtime is needed. Projects are saved locally in `Documents/
 **macOS (Apple Silicon)**
 1. Open the `.dmg` and drag **Designoorrr** into **Applications** on first install.
 2. From `v0.2.0` onward, Designoorrr opens cleanly with no Gatekeeper warning and installs future updates automatically in-app.
-3. If you are upgrading from `v0.1.x`, install `v0.2.0` from the `.dmg` once. All subsequent updates happen automatically inside the app.
+3. If you are upgrading from `v0.1.x`, install the latest release from the `.dmg` into **Applications** once. All subsequent updates happen automatically inside the app.
 
 **Windows**
 1. Download the installer or portable `.exe` from the [latest release](https://github.com/larsbogerd/designoorrr-desktop/releases/latest).
@@ -50,7 +50,7 @@ No Node.js or extra runtime is needed. Projects are saved locally in `Documents/
 
 ## Optional tools
 
-The 2D editor, Canvas Mode, live 3D preview, Google Fonts, Emblem Library, PNG export, and `.glb` export work right away.
+The 2D editor, Canvas, live 3D Preview, Google Fonts, Emblem Library, PNG export, and `.glb` export work right away.
 
 Two optional tools can be added inside **Setup & Tools** (opens on first launch, or from **File → Setup & Tools…**):
 
@@ -77,7 +77,7 @@ Without MCP, open **File → Import from AI…** to convert a screenshot, photo,
   npx skills add https://github.com/larsbogerd/designoorrr-desktop --skill designoorrr-import
   ```
 
-- **Web chats (Claude.ai, ChatGPT):** copy the prompt to generate a `.designoor.zip` file, then open it with **File → Import .designoor.zip…**.
+- **Web chats (Claude.ai, ChatGPT):** copy the prompt to generate a `.designoor.zip` file, then open it with **File → Import Project…**.
 
 <details>
 <summary>Keyboard shortcuts</summary>
@@ -89,13 +89,16 @@ On macOS, use `Cmd` for `Ctrl` and `Option` for `Alt`.
 | `Ctrl+N` | New project |
 | `Ctrl+S` | Save now |
 | `Alt+[` / `Alt+]` | Previous or next design (skips archived) |
+| `Up` / `Down` (in 3D Preview) | Previous or next design |
 | `Double-click text` | Edit text inline on the 2D canvas |
 | `Right-click` | Context menu (layers, canvas, designs, emblems) |
+| `Shift+click` / `Ctrl+click` (in Layers) | Select a range or toggle individual layers |
+| `Ctrl+A` | Select all layers in the active zone |
 | `Ctrl+Z` / `Ctrl+Shift+Z` or `Ctrl+Y` | Undo / redo |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy, cut, paste layers (across zones) |
 | `Ctrl+D` | Duplicate layer |
 | `Ctrl+G` / `Ctrl+Shift+G` | Group / ungroup selected layers |
-| `[` / `]` | Send backward / bring forward |
+| `[` / `]` (`Shift` for back / front) | Send backward / bring forward |
 | `Delete` / `Backspace` | Delete layer |
 | `Arrow keys` (`Shift` for 1 cm) | Nudge 1 mm / 1 cm |
 | `Escape` | Deselect |
